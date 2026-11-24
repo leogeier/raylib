@@ -450,6 +450,13 @@ void InitAssetManager(AAssetManager *manager, const char *dataPath)
 // Ref: https://developer.android.com/ndk/reference/group/asset
 FILE *android_fopen(const char *fileName, const char *mode)
 {
+    if (fileName[0] == '/')
+    {
+        #undef fopen
+        return fopen(fileName, mode);
+        #define fopen(name, mode) android_fopen(name, mode)
+    }
+
     if (mode[0] == 'w')
     {
         // fopen() is mapped to android_fopen() that only grants read access to
